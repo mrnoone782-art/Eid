@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid al-Adha - Eid Mubarak</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4e 50%, #0d1137 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Night Sky Background */
+        .night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Crescent Moon */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: -15px 15px 0 5px #ffd700;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Landing Section */
+        .landing {
+            text-align: center;
+            padding: 80px 20px 40px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .eid-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3); }
+            to { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.5), 0 0 80px rgba(255, 215, 0, 0.3); }
+        }
+
+        .sub-text {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        /* Personal Greeting Section */
+        .greeting-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            animation: fadeIn 2s ease-in 0.5s both;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 12px 20px;
+            border: 2px solid #ffd700;
+            border-radius: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1rem;
+            width: 250px;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #0a0e27;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .personal-greeting {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-top: 20px;
+            min-height: 40px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: fadeIn 2s ease-in 1s both;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-align: center;
+        }
+
+        /* Takbir Button */
+        .takbir-section {
+            text-align: center;
+            margin: 30px 0;
+            animation: fadeIn 2s ease-in 1.5s both;
+        }
+
+        .takbir-btn {
+            font-size: 1.2rem;
+            padding: 15px 40px;
+        }
+
+        .takbir-text {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-style: italic;
+            min-height: 30px;
+        }
+
+        /* Celebrate Button */
+        .celebrate-section {
+            text-align: center;
+            margin: 30px 0;
+            animation: fadeIn 2s ease-in 2s both;
+        }
+
+        .celebrate-btn {
+            font-size: 1.3rem;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd700);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: fall linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer Message */
+        .footer-message {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.3rem;
+            color: #ffd700;
+            animation: fadeIn 2s ease-in 2.5s both;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            margin-top: 30px;
+        }
+
+        .footer-message p {
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .eid-text {
+                font-size: 2.5rem;
+            }
+            .sub-text {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .moon {
+                width: 50px;
+                height: 50px;
+                top: 30px;
+                right: 30px;
+                box-shadow: -10px 10px 0 3px #ffd700;
+            }
+            input[type="text"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Night Sky Background -->
+    <div class="night-sky" id="nightSky">
+        <div class="moon"></div>
+    </div>
+
+    <div class="container">
+        <!-- Landing Section -->
+        <div class="landing">
+            <h1 class="eid-text">Eid Mubarak</h1>
+            <p class="sub-text">Eid al-Adha 2026</p>
+        </div>
+
+        <!-- Personal Greeting -->
+        <div class="greeting-section">
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Andika jina lako..." value="Name">
+                <button onclick="generateGreeting()">Tengeneza Salamu</button>
+            </div>
+            <div class="personal-greeting" id="personalGreeting"></div>
+        </div>
+
+        <!-- About Eid al-Adha -->
+        <div class="content-section">
+            <h2 class="section-title">Eid al-Adha ni Nini?</h2>
+            <p class="section-text">
+                Eid al-Adha (Sikukuu ya Dhabihu) ni moja ya sikukuu muhimu zaidi kwa Waislamu ulimwenguni. Inaadhimishwa kumbukizi ya dhabihu ya Nabii Ibrahim (AS) aliyekuwa tayari kumtoa mwanawe Ismail kwa ajili ya Mwenyezi Mungu. Sikukuu hii inafanyika siku ya 10 za mwezi wa Dhul-Hijjah, baada ya kumaliza ibada ya Hiji. Ni wakati wa furaha, umoja, na kutoa msaada kwa wahitaji.
+            </p>
+        </div>
+
+        <!-- About Qurbani -->
+        <div class="content-section">
+            <h2 class="section-title">Qurbani (Kutoa Dhabihu)</h2>
+            <p class="section-text">
+                Qurbani ni ibada ya kutoa mnyama (kama ng'ombe, mbuzi, au kondoo) kwa ajili ya Mwenyezi Mungu wakati wa Eid al-Adha. Nyama hiyo hugawanywa kwa sehemu tatu: sehemu ya familia, sehemu ya marafiki, na sehemu ya maskini. Ibada hii inatufundisha ubinafsi, ukarimu, na kukumbuka wale ambao hawana. Ni muhimu kwa kila Muislamu mwenye uwezo kushiriki.
+            </p>
+        </div>
+
+        <!-- Takbir Section -->
+        <div class="takbir-section">
+            <button class="takbir-btn" onclick="playTakbir()">🔊 Soma Takbir</button>
+            <div class="takbir-text" id="takbirText"></div>
+        </div>
+
+        <!-- Celebrate Button -->
+        <div class="celebrate-section">
+            <button class="celebrate-btn" onclick="celebrate()">🎉 Celebrate Eid!</button>
+        </div>
+
+        <!-- Footer Message from Mr noone -->
+        <div class="footer-message">
+            <p>✨ <strong>Mr noone anawatakia Eid njema na yenye Barak na furaha</strong> ✨</p>
+            <p>🌙 Na pia musisahau kusoma na takbira za Eid 🌙</p>
+        </div>
+    </div>
+
+    <script>
+        // Create Stars
+        function createStars() {
+            const sky = document.getElementById('nightSky');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                sky.appendChild(star);
+            }
+        }
+
+        // Create Fireworks
+        function createFireworks() {
+            const sky = document.getElementById('nightSky');
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ffe66d', '#ff8c42'];
+            
+            setInterval(() => {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + '%';
+                firework.style.top = Math.random() * 50 + '%';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.boxShadow = `0 0 10px ${firework.style.background}`;
+                sky.appendChild(firework);
+                
+                setTimeout(() => firework.remove(), 1500);
+            }, 2000);
+        }
+
+        // Generate Personal Greeting
+        function generateGreeting() {
+            const name = document.getElementById('nameInput').value.trim();
+            const greetingDiv = document.getElementById('personalGreeting');
+            
+            if (name) {
+                greetingDiv.innerHTML = `Eid Mubarak, <strong>${name}</strong> 🎉`;
+                greetingDiv.style.animation = 'none';
+                setTimeout(() => {
+                    greetingDiv.style.animation = 'fadeIn 1s ease-in';
+                }, 10);
+            } else {
+                greetingDiv.innerHTML = 'Tafadhali andika jina lako kwanza.';
+            }
+        }
+
+        // Play Takbir (Text-based since we can't use audio files)
+        function playTakbir() {
+            const takbirText = document.getElementById('takbirText');
+            const takbir = "الله أكبر الله أكبر الله أكبر، لا إله إلا الله، الله أكبر الله أكبر، ولله الحمد";
+            
+            takbirText.innerHTML = takbir;
+            takbirText.style.animation = 'none';
+            setTimeout(() => {
+                takbirText.style.animation = 'fadeIn 1s ease-in';
+            }, 10);
+
+            // Use speech synthesis if available
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(takbir);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Confetti Celebration
+        function celebrate() {
+            const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#ffffff', '#ff8c42', '#9b59b6'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+
+            // Also generate greeting if name is there
+            generateGreeting();
+        }
+
+        // Initialize
+        createStars();
+        createFireworks();
+        
+        // Auto-generate greeting for Mr noone on load
+        window.onload = function() {
+            setTimeout(generateGreeting, 1000);
+        };
+    </script>
+</body>
+</html>
